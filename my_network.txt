@@ -1,1 +1,44 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Avery Closed the biggest deal of the quarter
+PERSON Blake Cold-calls with a smile
+PERSON Carmen Keeps the whole pipeline in her head
+PERSON Dev Never misses a quota
+PERSON Esme Newest rep, still learning the CRM
+PERSON Tess Best at closing renewals
+PERSON Felix Designs every slide deck
+PERSON Gia Writes the company newsletter
+PERSON Hugo Runs the social media accounts
+PERSON Ivy Obsessed with brand colors
+PERSON Jade Intern who never stops taking photos
+PERSON Jonas Knows where every box is
+PERSON Kira Fixes the printer nobody else can
+PERSON Leo Schedules the shipping trucks
+PERSON Marta Tracks inventory with color-coded labels
+PERSON Maya CEO who answers every email
+PERSON Nolan Runs every Monday meeting
+PERSON Omar Keeps the budget spreadsheet
+PERSON Pia Approves every expense report
+
+FRIENDS Avery Blake
+FRIENDS Blake Carmen
+FRIENDS Carmen Dev
+FRIENDS Dev Esme
+FRIENDS Tess Carmen
+FRIENDS Tess Dev
+
+FRIENDS Felix Gia
+FRIENDS Gia Hugo
+FRIENDS Hugo Ivy
+FRIENDS Ivy Felix
+FRIENDS Felix Hugo
+FRIENDS Jade Gia
+
+FRIENDS Jonas Kira
+FRIENDS Kira Leo
+FRIENDS Jonas Leo
+FRIENDS Marta Kira
+FRIENDS Marta Leo
+
+FRIENDS Maya Nolan
+FRIENDS Nolan Omar
+FRIENDS Maya Omar
+FRIENDS Pia Omar
