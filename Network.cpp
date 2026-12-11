@@ -50,14 +50,21 @@ int Network::indexOf(const std::string& name) const {
 
 // ===================== SETUP =====================
 
-// TODO 6: make people_ an array of MAX_PEOPLE pointers, all nullptr.
+
 // graph_ needs room for MAX_PEOPLE vertices.
 Network::Network() : people_(nullptr), graph_(MAX_PEOPLE) {
+    people_ = new Person*[MAX_PEOPLE];
+    for (int v = 0; v < MAX_PEOPLE; v++) {
+        people_[v] = nullptr;
+    }
 }
 
-// TODO 7: free every Person and the people_ array.
 // (graph_ and index_ clean up after themselves.)
 Network::~Network() {
+    for (int v = 0; v < MAX_PEOPLE; v++) {
+        delete people_[v];
+    }
+    delete[] people_;
 }
 
 // TODO 8: open the network file and build the network.
