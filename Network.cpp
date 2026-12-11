@@ -67,24 +67,58 @@ Network::~Network() {
     delete[] people_;
 }
 
-// TODO 8: open the network file and build the network.
-//   The file has two kinds of lines:
-//     PERSON <name> <bio>     name is one word. bio is the rest of the line.
-//     FRIENDS <name> <name>
-//   - If the file will not open, print exactly:
-//       Error: could not open file <fileName>
-//   - For PERSON: if the name is already in the network, print exactly:
-//       Error: <name> is listed twice.
-//     Otherwise add a vertex, make the Person, and store name -> vertex in index_.
-//   - For FRIENDS: if either name is not in the network, print exactly:
-//       Error: <name> is not in the network.
-//     If the friendship is to yourself or is listed twice, print exactly:
-//       Error: bad friendship <name> <name>.
-//   - Any other line: print exactly:
-//       Error: unknown line: <line>
-//   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    return false;
+    std::ifstream in(fileName);
+    if (!in.is_open()) {
+        std::cout << "Error: could not open file " << fileName << std::endl;
+        return false;
+    }
+
+    std::string line;
+    while (nextLine(in, line)) {
+        std::string keyword;
+        std::string rest;
+        splitFirst(line, keyword, rest);
+
+        if (keyword == "PERSON") {
+            std::string name;
+            std::string bio;
+            splitFirst(rest, name, bio);
+            if (index_.count(name) > 0) {
+                std::cout << "Error: " << name << " is listed twice." << std::endl;
+                return false;
+            }
+            int v = graph_.addVertex();
+            if (v == -1) {
+                std::cout << "Error: the network is full." << std::endl;
+                return false;
+            }
+            people_[v] = new Person(name, bio);
+            index_[name] = v;
+        } else if (keyword == "FRIENDS") {
+            std::string first;
+            std::string second;
+            splitFirst(rest, first, second);
+            int a = indexOf(first);
+            if (a == -1) {
+                std::cout << "Error: " << first << " is not in the network." << std::endl;
+                return false;
+            }
+            int b = indexOf(second);
+            if (b == -1) {
+                std::cout << "Error: " << second << " is not in the network." << std::endl;
+                return false;
+            }
+            if (!graph_.addEdge(a, b)) {
+                std::cout << "Error: bad friendship " << first << " " << second << "." << std::endl;
+                return false;
+            }
+        } else {
+            std::cout << "Error: unknown line: " << line << std::endl;
+            return false;
+        }
+    }
+    return true;
 }
 
 // ===================== SEARCHING =====================
