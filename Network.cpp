@@ -123,27 +123,81 @@ bool Network::load(const std::string& fileName) {
 
 // ===================== SEARCHING =====================
 
-// TODO 9: breadth-first search from start.
-//   When it finishes:
-//     dist[v]   is the fewest friendships from start to v, or -1 if v cannot be reached.
-//     parent[v] is the vertex BFS came from to reach v, or -1 for start and unreached vertices.
-//   - Use Queue<int>. enqueue(new int(v)). Every pointer you dequeue, you delete.
-//   - Visit neighbors in the order neighbors() gives them.
+
 void Network::bfs(int start, int* parent, int* dist) const {
+    int n = graph_.numVertices();
+    for (int v = 0; v < n; v++) {
+        parent[v] = -1;
+        dist[v] = -1;
+    }
+
+    Queue<int> queue;
+    dist[start] = 0;
+    queue.enqueue(new int(start));
+
+    while (!queue.isEmpty()) {
+        int* front = queue.dequeue();
+        int u = *front;
+        delete front;
+
+        for (Node<int>* link = graph_.neighbors(u); link != nullptr; link = link->next) {
+            int w = *link->data;
+            if (dist[w] == -1) {
+                dist[w] = dist[u] + 1;
+                parent[w] = u;
+                queue.enqueue(new int(w));
+            }
+        }
+    }
 }
 
-// TODO 10: print how a and b are connected.
-//   - If a name is not in the network, print exactly (check a first):
-//       Error: <name> is not in the network.
-//   - If a and b are the same person, print exactly:
-//       That is the same person.
-//   - If there is no path, print exactly:
-//       <a> and <b> are not connected.
-//   - Otherwise print exactly two lines:
-//       Degrees of separation: <d>
-//       Path: <a> -> <name> -> ... -> <b>
-//   Hint: parent[] walks the path BACKWARD, from b to a.
+
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
+    int from = indexOf(a);
+    if (from == -1) {
+        std::cout << "Error: " << a << " is not in the network." << std::endl;
+        return;
+    }
+    int to = indexOf(b);
+    if (to == -1) {
+        std::cout << "Error: " << b << " is not in the network." << std::endl;
+        return;
+    }
+    if (from == to) {
+        std::cout << "That is the same person." << std::endl;
+        return;
+    }
+
+    int n = graph_.numVertices();
+    int* parent = new int[n];
+    int* dist = new int[n];
+    bfs(from, parent, dist);
+
+    if (dist[to] == -1) {
+        std::cout << a << " and " << b << " are not connected." << std::endl;
+    } else {
+        int steps = dist[to];
+        // parent[] walks backward from b to a, so fill the path from the end.
+        int* path = new int[steps + 1];
+        int v = to;
+        for (int i = steps; i >= 0; i--) {
+            path[i] = v;
+            v = parent[v];
+        }
+        std::cout << "Degrees of separation: " << steps << std::endl;
+        std::cout << "Path: ";
+        for (int i = 0; i <= steps; i++) {
+            if (i > 0) {
+                std::cout << " -> ";
+            }
+            std::cout << people_[path[i]]->getName();
+        }
+        std::cout << std::endl;
+        delete[] path;
+    }
+
+    delete[] parent;
+    delete[] dist;
 }
 
 // TODO 11: suggest new friends for name: friends of friends who are not
