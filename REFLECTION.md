@@ -130,3 +130,53 @@ The friend groups match the departments because I designed them that way. Adding
 Management had few useful suggestions. Maya’s only suggestion was Pia, who had one mutual friend through Omar.
 
 Carmen was listed as having the most friends, with three. Several others also had three friends, but the program keeps Carmen because she appears first. It only replaces the result when someone has strictly more friends.
+
+## Hash Report
+
+Hash Report
+The hash reports were run on macOS using libc++, so the bucket counts may differ from the Linux example in the assignment.
+Sample Network
+Names: 17
+Buckets: 23
+Load factor: 0.73913
+Longest chain: 3
+
+My Network
+Names: 19
+Buckets: 23
+Load factor: 0.826087
+Longest chain: 4
+
+When Does the Bucket Count Change?
+I added new people to a copy of my_network.txt one at a time. The bucket count stayed at 23 until the number of names reached 24.
+Names	Buckets	Load Factor
+Before	23	23	1.0
+After	24	47	0.510638
+
+
+The bucket count changed after adding five extra people. The map allows a maximum load factor of 1.0. When the 24th name was added, the load factor would have exceeded 1.0, so the map created more buckets and rehashed the names.
+
+Rehashing places each name into a new bucket. This temporarily takes O(n) time, but it keeps the chains short and allows lookups to remain O(1) on average.Hash Report
+The hash reports were run on macOS using libc++, so the bucket counts may differ from the Linux example in the assignment.
+Sample Network
+Names: 17
+Buckets: 23
+Load factor: 0.73913
+Longest chain: 3
+
+My Network
+Names: 19
+Buckets: 23
+Load factor: 0.826087
+Longest chain: 4
+
+When Does the Bucket Count Change?
+I added new people to a copy of my_network.txt one at a time. The bucket count stayed at 23 until the number of names reached 24.
+Names	Buckets	Load Factor
+Before	23	23	1.0
+After	24	47	0.510638
+
+
+The bucket count changed after adding five extra people. The map allows a maximum load factor of 1.0. When the 24th name was added, the load factor would have exceeded 1.0, so the map created more buckets and rehashed the names.
+
+Rehashing places each name into a new bucket. This temporarily takes O(n) time, but it keeps the chains short and allows lookups to remain O(1) on average.
