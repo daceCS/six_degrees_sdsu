@@ -57,14 +57,23 @@ public:
         }
         return false;
     }
-
-    // TODO 4: add an undirected edge between a and b.
-    //   - Return false (and add nothing) if a or b is not a vertex,
-    //     if a == b, or if the edge already exists.
-    //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
-    //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        if (a < 0 || a >= numVertices_ || b < 0 || b >= numVertices_) {
+            return false;
+        }
+        if (a == b || hasEdge(a, b)) {
+            return false;
+        }
+        Node<int>* nodeForA = new Node<int>(new int(b));
+        nodeForA->next = adj_[a];
+        adj_[a] = nodeForA;
+
+        Node<int>* nodeForB = new Node<int>(new int(a));
+        nodeForB->next = adj_[b];
+        adj_[b] = nodeForB;
+
+        numEdges_++;
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
