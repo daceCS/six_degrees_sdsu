@@ -24,8 +24,17 @@ public:
         }
     }
 
-    // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
+        for (int v = 0; v < capacity_; v++) {
+            Node<int>* current = adj_[v];
+            while (current != nullptr) {
+                Node<int>* doomed = current;
+                current = current->next;
+                delete doomed->data;
+                delete doomed;
+            }
+        }
+        delete[] adj_;
     }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
