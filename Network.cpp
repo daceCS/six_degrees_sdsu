@@ -229,12 +229,12 @@ void Network::suggestFriends(const std::string& name) const {
     bool any = false;
     for (int w = 0; w < n; w++) {
         if (mutual[w] > 0) {
-            std::cout << people_[w]->getName() << " (" << mutual[w] << " mutual)" << std::endl;
+            std::cout << "  " << people_[w]->getName() << " (" << mutual[w] << " mutual)" << std::endl;
             any = true;
         }
     }
     if (!any) {
-        std::cout << "(none)" << std::endl;
+        std::cout << "  (none)" << std::endl;
     }
 
     delete[] mutual;
@@ -246,6 +246,13 @@ void Network::suggestFriends(const std::string& name) const {
 //   - Must be recursive.
 //   - group[w] is 0 if w has not been given a group yet.
 void Network::markGroup(int v, int* group, int groupNumber) const {
+    group[v] = groupNumber;
+    for (Node<int>* link = graph_.neighbors(v); link != nullptr; link = link->next) {
+        int w = *link->data;
+        if (group[w] == 0) {
+            markGroup(w, group, groupNumber);
+        }
+    }
 }
 
 // TODO 13: print every friend group.
@@ -257,6 +264,43 @@ void Network::markGroup(int v, int* group, int groupNumber) const {
 //       Group <g> (<size>): <name>, <name>, ...
 //     with names in vertex order.
 void Network::friendGroups() const {
+    int n = graph_.numVertices();
+    int* group = new int[n];
+    for (int v = 0; v < n; v++) {
+        group[v] = 0;
+    }
+
+    int count = 0;
+    for (int v = 0; v < n; v++) {
+        if (group[v] == 0) {
+            count++;
+            markGroup(v, group, count);
+        }
+    }
+
+    std::cout << "Friend groups: " << count << std::endl;
+    for (int g = 1; g <= count; g++) {
+        int size = 0;
+        for (int v = 0; v < n; v++) {
+            if (group[v] == g) {
+                size++;
+            }
+        }
+        std::cout << "Group " << g << " (" << size << "): ";
+        bool first = true;
+        for (int v = 0; v < n; v++) {
+            if (group[v] == g) {
+                if (!first) {
+                    std::cout << ", ";
+                }
+                std::cout << people_[v]->getName();
+                first = false;
+            }
+        }
+        std::cout << std::endl;
+    }
+
+    delete[] group;
 }
 
 // ===================== STATS =====================
