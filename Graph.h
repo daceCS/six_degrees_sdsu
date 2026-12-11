@@ -76,9 +76,15 @@ public:
         return true;
     }
 
-    // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v < 0 || v >= numVertices_) {
+            return 0;
+        }
+        int count = 0;
+        for (Node<int>* current = adj_[v]; current != nullptr; current = current->next) {
+            count++;
+        }
+        return count;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
